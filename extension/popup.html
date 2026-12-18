@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Puffer settings</title>
+<style>
+body{width:306px;margin:0;padding:20px;color:#eff6ff;background:#101d30;font:14px/1.5 system-ui}
+h1{font-size:19px;margin:0}p,output{font-size:12px;color:#b8cbe1}
+label{display:block;font-weight:600;margin-top:14px}
+input,select,button{width:100%;box-sizing:border-box;margin-top:6px;border:1px solid #415671;background:#1b2d44;color:inherit;padding:10px;border-radius:8px;font:inherit}
+button{cursor:pointer;background:#68ebd0;color:#102536;font-weight:700;border:0}
+#clear{background:none;color:#b8cbe1;font-size:12px}output{display:block;color:#68ebd0;text-align:center}
+</style>
+<h1>Puffer Party · Settings</h1>
+<p>Searches send the question and previous suggestions to OpenAI. API charges may apply.</p>
+<form>
+<label for="model">OpenAI model</label>
+<select id="model">
+<option value="gpt-6.1-terra">GPT-6.1 Terra</option>
+<option value="gpt-6.2-sol">GPT-6.2 Sol</option>
+<option value="">Custom model</option>
+</select>
+<input id="custom" aria-label="Custom model ID" placeholder="OpenAI model ID" hidden>
+<label for="apiKey">OpenAI API key</label>
+<input id="apiKey" type="password" autocomplete="off" required placeholder="sk-…" pattern="sk-\S+">
+<p>Stored locally in your Chrome profile. Use your own key and keep it private.</p>
+<button disabled>Save settings</button>
+<button type="button" id="clear">Remove saved key</button>
+<output role="status"></output>
+</form>
+<script src="popup.js"></script>
+</html>
